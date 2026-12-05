@@ -16,3 +16,34 @@
 /* Homepage hero: copy on the left, supplied photo alongside it on the right */
 @media(min-width:761px){.hero{grid-template-columns:minmax(0,1.08fr) minmax(320px,.92fr);align-items:center;gap:clamp(24px,4vw,64px)}.hero-copy{grid-column:1;grid-row:1;min-width:0}.hero-art{grid-column:2;grid-row:1;height:auto;min-height:0;display:flex;align-items:center;justify-content:center;margin:0}.photo-card{width:min(100%,440px);height:clamp(350px,34vw,460px);margin:0}}
 @media(max-width:760px){.hero{display:flex;flex-direction:column;align-items:stretch}.hero-copy{order:1}.hero-art{order:2;width:100%;display:flex;justify-content:center;min-height:0;height:auto}}
+
+/* SKILLLINK celestial gold background — decorative only, never blocks controls */
+body{background:#070707;isolation:isolate}
+#app{position:relative;z-index:1;min-height:100vh;background:transparent}
+body::before,body::after{content:"";position:fixed;inset:-20vh -5vw;pointer-events:none;z-index:0;overflow:hidden}
+body::before{
+ background-image:
+ radial-gradient(2px 2px at 8% 12%,#ffe6a8 98%,transparent),
+ radial-gradient(1.5px 1.5px at 22% 76%,#e5b94e 98%,transparent),
+ radial-gradient(2px 2px at 39% 34%,#fff0c2 98%,transparent),
+ radial-gradient(1px 1px at 58% 88%,#e7bd61 98%,transparent),
+ radial-gradient(2px 2px at 73% 18%,#ffe6a8 98%,transparent),
+ radial-gradient(1.5px 1.5px at 91% 61%,#f3ce7a 98%,transparent),
+ radial-gradient(1px 1px at 84% 91%,#fff 98%,transparent);
+ background-size:100% 100%;opacity:.58;animation:starDrift 24s linear infinite
+}
+body::after{
+ background:
+ radial-gradient(ellipse at 12% 18%,#d99c2920,transparent 36%),
+ radial-gradient(ellipse at 88% 58%,#e5b94e16,transparent 38%),
+ radial-gradient(ellipse at 48% 105%,#d99c2912,transparent 42%);
+ filter:blur(22px);animation:goldenAurora 16s ease-in-out infinite alternate
+}
+@keyframes starDrift{0%{transform:translate3d(0,-4%,0)}100%{transform:translate3d(0,14%,0)}}
+@keyframes goldenAurora{0%{opacity:.55;transform:translateX(-1.5%) scale(1)}100%{opacity:1;transform:translateX(1.5%) scale(1.035)}}
+.star-glint{position:relative}
+.star-glint::after{content:"";position:absolute;right:8%;top:12%;width:5px;height:5px;border-radius:50%;background:#fff2bd;box-shadow:0 0 8px 3px #e9bd5e,0 0 22px 8px #d99c2955;animation:glintPulse 3.8s ease-in-out infinite}
+@keyframes glintPulse{0%,100%{opacity:.25;transform:scale(.65)}50%{opacity:1;transform:scale(1.35)}}
+.btn,.project-card,.package-card,.feature-card,.policy-group,.auth-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+@media(hover:hover){.project-card:hover,.package-card:hover,.feature-card:hover{transform:translateY(-5px);border-color:#d8ad51;box-shadow:0 14px 36px #0008,0 0 22px #d8ad5118}}
+@media(prefers-reduced-motion:reduce){body::before,body::after,.star-glint::after,.btn,.project-card,.package-card,.feature-card{animation:none!important;transition:none!important}}
