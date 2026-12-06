@@ -188,3 +188,10 @@ a:hover{color:#79efff;text-shadow:0 0 16px #55e6f277}
 @media(max-width:850px){.masterclass-hero{grid-template-columns:1fr;padding:75px 7% 45px;gap:10px}.masterclass-visual{height:460px}.masterclass-grid{grid-template-columns:1fr 1fr}.masterclass-bottom{align-items:flex-start;flex-direction:column}}
 @media(max-width:560px){.masterclass-hero{padding:58px 6% 30px}.masterclass-hero h1{font-size:46px;letter-spacing:-2.5px}.masterclass-visual{height:390px}.masterclass-photo-frame{height:340px;width:82%}.orbit-one{width:360px;height:140px}.orbit-two{width:350px;height:165px}.float-top{right:-2px;top:25px}.float-bottom{left:-2px;bottom:25px}.masterclass-grid{grid-template-columns:1fr;padding:10px 6% 65px}.masterclass-card-image{height:220px}.masterclass-intro{padding:20px 7% 35px}.masterclass-bottom{margin:0 5% 60px;padding:30px 23px}.masterclass-meta{gap:12px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){.masterclass-photo-frame,.masterclass-orbit{animation:none!important}.masterclass-card,.masterclass-card-image img{transition:none!important}}
+
+
+/* Fast auth rendering: preserve the Aurora look without expensive continuous effects. */
+.auth-page:before,.auth-page:after,.auth-form-wrap:before{animation:none!important}
+.auth-card{animation:slCardEntrance .22s ease-out both!important;backdrop-filter:none!important;transform:none!important}
+.auth-card:hover{transform:translateY(-2px)!important}
+@media(prefers-reduced-motion:reduce){.auth-card{animation:none!important}}
