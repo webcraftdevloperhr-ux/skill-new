@@ -31,11 +31,11 @@ function packageCards(){return packages.map(p=>'<article class="package '+p.colo
 async function loadPublicPackages(){if(!supabase)return;const grid=document.querySelector('#packages .package-grid');if(!grid)return;const {data,error}=await supabase.from('packages').select('*').eq('active',true).order('sort_order');if(error){grid.innerHTML='<p class="ceo-empty">Packages are temporarily unavailable. Please try again later.</p>';return}grid.innerHTML=(data||[]).map(p=>{const art=p.thumbnail_url||packageArtwork[String(p.name||'').toLowerCase()]||packageArtwork.aarambh;return '<article class="package '+esc(p.accent||'gold')+'"><div class="package-art"><img src="'+esc(art)+'" alt="'+esc(p.name)+' package artwork" loading="lazy"><span class="package-art-shade"></span><span class="tag">'+esc(p.category||'SKILLLINK')+'</span></div><div class="package-body"><div class="package-title">'+esc(p.name)+'</div><div class="package-sub">'+esc(p.subtitle||'')+'</div><p>'+esc(p.description||'')+'</p><ul>'+((p.features)||[]).map(x=>'<li>✓ '+esc(x)+'</li>').join('')+'</ul><div class="price">'+money(p.price_inr)+'</div><button class="btn package-btn" data-enroll="'+esc(p.id)+'">Explore package <b>→</b></button></div></article>'}).join('')||'<p class="ceo-empty">No packages are currently published.</p>'}
 const courseArtwork={
  web:'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=90',
- design:'https://images.unsplash.com/photo-154 art-creative-design?auto=format&fit=crop&w=1000&q=90',
+ design:'https://images.unsplash.com/photo-1545235617-9465d2a55698?auto=format&fit=crop&w=1000&q=90',
  video:'https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=1000&q=90',
  marketing:'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1000&q=90',
  ai:'https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=1000&q=90',
- writing:'https://images.unsplash.com/photo-1455390582262-044cಜ3d?auto=format&fit=crop&w=1000&q=90',
+ writing:'https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1000&q=90',
  canva:'https://images.unsplash.com/photo-1558655146-9f40138edfeb?auto=format&fit=crop&w=1000&q=90',
  social:'https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=1000&q=90'
 };
