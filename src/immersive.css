@@ -195,3 +195,40 @@ a:hover{color:#79efff;text-shadow:0 0 16px #55e6f277}
 .auth-card{animation:slCardEntrance .22s ease-out both!important;backdrop-filter:none!important;transform:none!important}
 .auth-card:hover{transform:translateY(-2px)!important}
 @media(prefers-reduced-motion:reduce){.auth-card{animation:none!important}}
+
+
+
+/* Aurora Prism: immersive motion system across every authenticated dashboard. */
+.dash-shell{perspective:1500px;isolation:isolate}
+.dash-main{transform-style:preserve-3d;animation:slDashEnter .48s cubic-bezier(.2,.8,.2,1) both}
+.dash-top{position:relative;overflow:hidden}
+.dash-top:after{content:"";position:absolute;inset:-120% auto -120% -35%;width:22%;transform:rotate(22deg);background:linear-gradient(90deg,transparent,#8cefff16,transparent);animation:slDashShimmer 9s ease-in-out infinite;pointer-events:none}
+#dash-content{perspective:1300px;transform-style:preserve-3d}
+#dash-content>.ceo-kpi-grid,#dash-content>.ceo-grid,#dash-content>.ceo-chart-grid{transform-style:preserve-3d}
+#dash-content .ceo-panel,#dash-content .ceo-kpi,#dash-content .dash-panel,#dash-content .partner-profile-banner,#dash-content .ceo-profile-banner,#dash-content .ceo-chart-card,#dash-content .dash-package-grid>.package{transform:translateZ(0);transform-style:preserve-3d;transition:transform .32s cubic-bezier(.2,.8,.2,1),box-shadow .32s,border-color .32s;will-change:transform}
+#dash-content .ceo-panel:hover,#dash-content .ceo-kpi:hover,#dash-content .dash-panel:hover,#dash-content .partner-profile-banner:hover,#dash-content .ceo-chart-card:hover,#dash-content .dash-package-grid>.package:hover{transform:translateY(-5px) rotateX(1.2deg) rotateY(-1deg);box-shadow:0 24px 55px #03081780,0 0 25px #62e8ff18;border-color:#6beaff55}
+#dash-content .ceo-kpi strong{display:inline-block;transform:translateZ(18px);text-shadow:0 5px 20px #5ce9ff22}
+#dash-content .ceo-panel-head,#dash-content .ceo-profile-copy{transform:translateZ(10px)}
+#dash-content .ceo-chart-col i{transform-origin:bottom;animation:slBarRise .8s cubic-bezier(.2,.8,.2,1) both}
+#dash-content .ceo-chart-col:nth-child(2n) i{animation-delay:.08s}
+#dash-content .ceo-chart-col:nth-child(3n) i{animation-delay:.16s}
+#dash-content .ceo-table tbody tr{transition:background .2s,transform .2s}
+#dash-content .ceo-table tbody tr:hover{transform:translateX(3px);background:#66eaff0b}
+.dash-shell .sidebar .side-link{transition:transform .22s,background .22s,box-shadow .22s}
+.dash-shell .sidebar .side-link:hover{transform:translateX(5px) translateZ(10px);box-shadow:0 8px 22px #0003}
+#dash-content .ceo-panel,#dash-content .ceo-kpi,#dash-content .dash-panel{animation:slPanelReveal .48s cubic-bezier(.2,.8,.2,1) both}
+#dash-content .ceo-panel:nth-of-type(2){animation-delay:.05s}
+#dash-content .ceo-panel:nth-of-type(3){animation-delay:.1s}
+#dash-content .ceo-panel:nth-of-type(4){animation-delay:.15s}
+#dash-content .ceo-kpi:nth-child(2){animation-delay:.04s}
+#dash-content .ceo-kpi:nth-child(3){animation-delay:.08s}
+#dash-content .ceo-kpi:nth-child(4){animation-delay:.12s}
+#dash-content button,#dash-content input,#dash-content select,#dash-content textarea{transition:transform .2s,border-color .2s,box-shadow .2s}
+#dash-content button:hover{transform:translateY(-2px)}
+#dash-content input:focus,#dash-content select:focus,#dash-content textarea:focus{box-shadow:0 0 0 3px #69eaff20,0 0 22px #69eaff12}
+@keyframes slDashEnter{from{opacity:0;transform:translateY(14px) rotateX(1deg)}to{opacity:1;transform:translateY(0) rotateX(0)}}
+@keyframes slPanelReveal{from{opacity:0;transform:translateY(16px) rotateX(4deg) scale(.985)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes slDashShimmer{0%,72%,100%{left:-35%;opacity:0}78%{opacity:1}92%{left:120%;opacity:0}}
+@keyframes slBarRise{from{transform:scaleY(.05);opacity:.25}to{transform:scaleY(1);opacity:1}}
+@media(max-width:760px){#dash-content .ceo-panel:hover,#dash-content .ceo-kpi:hover,#dash-content .dash-panel:hover,#dash-content .partner-profile-banner:hover{transform:translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.dash-main,#dash-content .ceo-panel,#dash-content .ceo-kpi,#dash-content .dash-panel,#dash-content .ceo-chart-col i,.dash-top:after{animation:none!important;transition:none!important}#dash-content .ceo-panel:hover,#dash-content .ceo-kpi:hover,#dash-content .dash-panel:hover{transform:none!important}}
