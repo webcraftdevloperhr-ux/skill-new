@@ -248,3 +248,33 @@ body{overflow-x:hidden}
 @media(max-width:850px){.legal-hub-hero{grid-template-columns:1fr;padding-top:70px}.legal-hub-visual{height:300px;grid-row:1}.legal-hub-copy{text-align:center}.legal-hub-copy>p{margin:0 auto}.legal-hub-meta{justify-content:center}.legal-policy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){.legal-hub-hero{padding:45px 20px 35px;gap:0}.legal-hub-visual{height:260px}.legal-hub-orbit.orbit-two{width:270px;height:270px}.legal-hub-orbit.orbit-one{width:230px;height:230px}.legal-hub-orbit.orbit-three{width:190px;height:190px}.legal-hub-shield{scale:.8}.legal-group-card{padding:17px}.legal-group-head{align-items:start;flex-direction:column}.legal-policy-grid{grid-template-columns:1fr}.legal-policy-card{min-height:115px}.legal-hub-contact{margin:0 18px 55px}.legal-detail-page{padding:25px 15px 60px}.legal-detail-card{padding:25px 20px;border-radius:20px}}
 @media(prefers-reduced-motion:reduce){.legal-hub:before,.legal-detail-page:before,.legal-hub-copy h1 em,.legal-hub-orbit,.legal-hub-shield,.legal-hub-node,.legal-detail-orbit,.legal-group-card,.legal-detail-card{animation:none!important}.legal-policy-card{transition:none!important}.legal-policy-card:hover{transform:none}}
+
+/* Image-led premium package and course cards */
+.package{padding:0!important;overflow:hidden!important;border-radius:22px!important;display:flex;flex-direction:column;transform-style:preserve-3d;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .3s}
+.package:hover{transform:translateY(-10px) rotateX(3deg) rotateY(-2deg);box-shadow:0 28px 60px #0009,0 0 30px #d5a44322}
+.package-art{height:185px;position:relative;overflow:hidden;background:#17191d;isolation:isolate}
+.package-art img,.course-art img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s}
+.package:hover .package-art img,.course-card:hover .course-art img{transform:scale(1.09);filter:saturate(1.15) contrast(1.04)}
+.package-art-shade,.course-art-shade{position:absolute;inset:0;background:linear-gradient(180deg,#07090a10 10%,#08090bcc 100%);pointer-events:none}
+.package-art .tag{position:absolute;left:17px;top:16px;z-index:2;backdrop-filter:blur(12px);background:#08090ac9;border:1px solid #e5c16b66;color:#f4d78f}
+.package-body{padding:22px;display:flex;flex:1;flex-direction:column;align-items:flex-start}
+.package-body .package-title{font-size:23px;letter-spacing:.04em}.package-body .package-sub{margin-top:4px}.package-body ul{margin:17px 0;flex:1}.package-body .price{margin-top:auto;padding-top:8px}.package-body .package-btn{margin-top:14px}
+.package-grid{align-items:stretch}
+.project-card{position:relative;transform-style:preserve-3d;perspective:1000px;transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .4s;box-shadow:0 16px 40px #0005}
+.project-card:hover{transform:translateY(-12px) rotateX(4deg) rotateY(-3deg) scale(1.015);box-shadow:0 32px 65px #0009,0 0 28px #d5a44330;border-color:#c79b4b}
+.project-card img{height:235px;transition:transform .8s cubic-bezier(.2,.8,.2,1),filter .5s;transform:translateZ(0)}
+.project-card:hover img{transform:scale(1.07) translateZ(15px);filter:saturate(1.15) contrast(1.05)}
+.project-card:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 25%,#fff2 48%,transparent 65%);transform:translateX(-120%);transition:transform .9s ease}
+.project-card:hover:after{transform:translateX(120%)}
+.course-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}
+.course-card{padding:0!important;overflow:hidden;gap:0!important;border-radius:18px!important;background:linear-gradient(145deg,#1b1d22,#0d0f13)!important;transform-style:preserve-3d;box-shadow:0 15px 35px #0005;transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .35s!important}
+.course-card:hover{transform:translateY(-9px) rotateX(3deg) rotateY(-2deg)!important;box-shadow:0 28px 50px #0009,0 0 25px #d4a94b20!important}
+.course-art{height:150px;position:relative;overflow:hidden;background:#17191d}
+.course-art-icon{position:absolute;left:15px;bottom:13px;width:39px;height:39px;border:1px solid #f0d18b88;border-radius:12px;display:grid;place-items:center;background:#090b10bb;backdrop-filter:blur(10px);font-size:21px;color:#f6d58e}
+.course-card-copy{display:grid;gap:9px;padding:17px}
+.course-card-copy b{font-size:15px}.course-card-copy small{font-size:11px;line-height:1.6;color:#aaa9a3}
+.course-explore{display:flex;justify-content:space-between;align-items:center;padding-top:9px;border-top:1px solid #ffffff16;color:#e6c478;font-size:10px;letter-spacing:.4px}
+.course-explore i{font-style:normal;font-size:17px}
+@media(max-width:900px){.course-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.package-art{height:165px}}
+@media(max-width:560px){.course-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.course-art{height:112px}.course-card-copy{padding:12px}.course-card-copy b{font-size:13px}.course-card-copy small{font-size:10px}.package-art{height:155px}.package-body{padding:18px}.project-card img{height:220px}}
+@media(prefers-reduced-motion:reduce){.package,.package-art img,.project-card,.project-card img,.course-card,.course-art img{transition:none!important}.package:hover,.project-card:hover,.course-card:hover{transform:none!important}}
