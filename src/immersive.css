@@ -56,3 +56,85 @@ body{perspective:1400px}
 @keyframes slCardFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
 @media(max-width:760px){.auth-page{min-height:calc(100vh - 68px)}.auth-visual{min-height:310px}.auth-visual:before{width:290px;top:42%}.auth-visual:after{width:230px;top:42%}.auth-visual-copy{padding:20px;transform:none;animation:slCardEntrance .8s ease both}.auth-visual-copy h1{font-size:34px}.auth-form-wrap{padding:30px 18px 55px}.auth-form-wrap:before{width:270px;height:270px}.auth-card{transform:none;animation:slCardEntrance .8s ease both}.auth-card:hover{transform:translateY(-3px)}.dash-cards>div:hover,.dash-panel:hover,.package:hover,.course-card:hover,.project-card:hover{transform:translateY(-4px)}}
 @media(prefers-reduced-motion:reduce){.auth-page:before,.auth-page:after,.auth-visual:before,.auth-visual:after,.auth-visual-copy,.auth-visual-copy h1 em,.auth-form-wrap:before,.auth-card,.auth-cards>div:after,.dash-cards>div:after{animation:none!important}.auth-card,.auth-card:hover,.auth-visual-copy,.dash-cards>div:hover,.dash-panel:hover,.package:hover,.course-card:hover,.project-card:hover{transform:none!important;transition:none!important}}
+
+
+/* Aurora Prism theme — vibrant 3D color language across SkillLink */
+:root{
+ --sl-ink:#080d1c;--sl-panel:#101a31;--sl-gold:#f5c76b;--sl-gold-bright:#fff0b5;
+ --sl-cyan:#55e6f2;--sl-violet:#9a7bff;--sl-blue:#4b8dff;--sl-pink:#f28bd4;
+ --sl-glow:linear-gradient(115deg,#55e6f2 0%,#718cff 35%,#a77aff 68%,#f5c76b 100%);
+}
+body{
+ color:#f5f7ff;
+ background:radial-gradient(ellipse at 12% 8%,#2456a52a,transparent 32%),radial-gradient(ellipse at 88% 22%,#7b42c42b,transparent 34%),#080d1c;
+}
+body:before{
+ content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+ background:radial-gradient(circle at 15% 30%,#55e6f222,transparent 24%),radial-gradient(circle at 85% 65%,#9a7bff20,transparent 27%);
+ animation:slAuroraDrift 18s ease-in-out infinite alternate;
+}
+header,.site-header,.navbar,.topbar{
+ background:linear-gradient(110deg,#081225ed,#10162bed 52%,#17112ced)!important;
+ border-color:#72dff333!important;backdrop-filter:blur(20px);
+}
+h1,h2,h3,.section-title{
+ text-shadow:0 8px 30px #0008;
+}
+h1 em,.gradient-text,.gold-text{
+ background:var(--sl-glow);background-size:220% auto;background-clip:text;-webkit-background-clip:text;color:transparent;
+ animation:slPrismText 8s linear infinite;
+}
+.btn.primary,.btn.gold,.btn-main,.cta-button,.auth-card .btn.gold{
+ color:#07101e!important;border:1px solid #b8f8ff99!important;
+ background:linear-gradient(115deg,#55e6f2,#7898ff 38%,#a77aff 72%,#f5c76b)!important;
+ background-size:220% 220%!important;box-shadow:0 9px 28px #4d9dff42,0 0 24px #a77aff25,inset 0 1px #fff9!important;
+ animation:slButtonHue 9s ease infinite;
+}
+.btn.primary:hover,.btn.gold:hover,.btn-main:hover,.cta-button:hover{
+ transform:translateY(-3px) scale(1.025);filter:brightness(1.13) saturate(1.2);
+ box-shadow:0 15px 38px #5adcf755,0 0 35px #9a7bff55!important;
+}
+.package,.course-card,.project-card,.dash-cards>div,.dash-panel,.policy-group-card,.legal-detail-card,.auth-card{
+ border-color:#6bdff044!important;
+ background:linear-gradient(145deg,#162744ed 0%,#10182bee 48%,#17132bed 100%)!important;
+ box-shadow:0 22px 55px #020713a8,inset 0 1px #d7faff20,0 0 25px #6a8cff0c!important;
+}
+.package:before,.course-card:before,.project-card:before,.dash-panel:before{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;padding:1px;
+ background:linear-gradient(130deg,#55e6f288,transparent 28%,#9a7bff66 65%,#f5c76b88);
+ -webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+ -webkit-mask-composite:xor;mask-composite:exclude;opacity:.55;
+}
+.package:hover,.course-card:hover,.project-card:hover,.dash-panel:hover{
+ border-color:#78eaff!important;
+ box-shadow:0 32px 65px #020713c9,0 0 35px #55e6f233,0 0 55px #9a7bff20!important;
+}
+.dash-cards>div{
+ background:linear-gradient(135deg,#15345a,#19254b 48%,#30204c)!important;
+}
+.dash-cards>div:nth-child(3n+2){background:linear-gradient(135deg,#103a48,#172b4b 55%,#30234c)!important}
+.dash-cards>div:nth-child(3n){background:linear-gradient(135deg,#39294c,#1b2548 55%,#18384a)!important}
+.dash-cards>div:hover{box-shadow:0 28px 55px #000b,0 0 28px #55e6f255!important}
+input,select,textarea{
+ background:#0b1428!important;color:#f5f7ff!important;border-color:#6abfdc55!important;
+}
+input:focus,select:focus,textarea:focus{
+ border-color:#55e6f2!important;box-shadow:0 0 0 3px #55e6f226,0 0 24px #55e6f21c!important;
+}
+a{transition:color .25s,text-shadow .25s}
+a:hover{color:#79efff;text-shadow:0 0 16px #55e6f277}
+.auth-page{background:radial-gradient(ellipse at 18% 25%,#1b7c9a45,transparent 36%),radial-gradient(ellipse at 82% 72%,#7044c34a,transparent 38%),#080d1c}
+.auth-page:before{border-color:#55e6f222;background:repeating-radial-gradient(ellipse at 22% 48%,transparent 0 78px,#55e6f222 79px 80px,transparent 81px 135px)}
+.auth-visual:before{border-color:#55e6f2a8;box-shadow:0 0 45px #55e6f244,inset 0 0 35px #9a7bff33}
+.auth-visual:after{border-color:#b49aff99;box-shadow:0 0 50px #9a7bff44}
+.auth-visual-copy{border-color:#67eaff66;background:linear-gradient(135deg,#07182bdd,#211744dd);box-shadow:0 30px 80px #000b,0 0 42px #4f9cff24,inset 0 1px #fff3}
+.auth-card{border-color:#70e9ff88!important;background:linear-gradient(145deg,#182c4bea,#10172df2 48%,#20183af2)!important}
+.auth-card h2{background:var(--sl-glow);background-clip:text;-webkit-background-clip:text;color:transparent}
+.holo-core{box-shadow:0 0 55px #55e6f288,0 0 125px #9a7bff66,inset 0 0 35px #fff6}
+.orbit-ring{filter:drop-shadow(0 0 10px #55e6f2aa)}
+.badge,.pill{border-color:#62ddeb66}
+::selection{background:#6a83ff88;color:white}
+@keyframes slAuroraDrift{0%{transform:translate3d(-2%,0,0) scale(1);filter:hue-rotate(0)}100%{transform:translate3d(2%,-1%,0) scale(1.08);filter:hue-rotate(35deg)}}
+@keyframes slPrismText{to{background-position:220% center}}
+@keyframes slButtonHue{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@media(prefers-reduced-motion:reduce){body:before,.gradient-text,.gold-text,h1 em,.btn.primary,.btn.gold,.btn-main,.cta-button{animation:none!important}}
