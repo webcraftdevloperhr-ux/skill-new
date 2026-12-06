@@ -1,1 +1,5 @@
-User-agent: *\nAllow: /\nSitemap: https://skilllink.vercel.app/sitemap.xml\n
+User-agent: *
+Allow: /
+Disallow: /#auth
+Disallow: /#dashboard
+Sitemap: https://skilllink-hazel.vercel.app/sitemap.xml
