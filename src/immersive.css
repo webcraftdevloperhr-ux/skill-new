@@ -1,0 +1,58 @@
+/* SkillLink immersive 3D experience — login, homepage and dashboards */
+:root{--sl-gold:#e7bd61;--sl-gold-bright:#ffe8a6}
+html{scroll-behavior:smooth}
+body{perspective:1400px}
+#app{transform-style:preserve-3d}
+.auth-page{position:relative;isolation:isolate;overflow:hidden;min-height:calc(100vh - 78px);background:radial-gradient(ellipse at 50% 50%,#6d4b1b25,transparent 58%),#08090d}
+.auth-page:before{content:"";position:absolute;inset:-25%;z-index:-1;pointer-events:none;background:repeating-radial-gradient(ellipse at 22% 48%,transparent 0 78px,#d7a94e18 79px 80px,transparent 81px 135px);transform:rotate(-17deg) translateZ(-100px);animation:slAuthField 32s linear infinite}
+.auth-page:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle at 18% 20%,#e6bd6330 0 1px,transparent 2px),radial-gradient(circle at 72% 68%,#fff2c6 0 1px,transparent 2px),radial-gradient(circle at 46% 88%,#d7a94e 0 1px,transparent 2px);background-size:190px 170px,230px 210px,270px 240px;animation:slParticleDrift 24s linear infinite}
+.auth-visual{position:relative;isolation:isolate;overflow:hidden;perspective:1200px;background-position:center;background-size:cover}
+.auth-visual:before{content:"";position:absolute;width:min(58vw,570px);aspect-ratio:1;left:50%;top:43%;border:1px solid #f4d58a75;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg) rotateY(-18deg) translateZ(65px);box-shadow:0 0 35px #e4b95a24,inset 0 0 35px #e4b95a18;animation:slRingSpin 19s linear infinite;pointer-events:none}
+.auth-visual:after{content:"";position:absolute;width:min(44vw,430px);aspect-ratio:1;left:50%;top:43%;border:1px dashed #f4d58a66;border-radius:50%;transform:translate(-50%,-50%) rotateY(68deg) rotateX(17deg);box-shadow:0 0 50px #e4b95a18;animation:slRingSpinReverse 24s linear infinite;pointer-events:none}
+.auth-visual-copy{position:relative;z-index:2;max-width:570px;padding:30px;border:1px solid #f0ce8060;border-radius:24px;background:linear-gradient(135deg,#080a0dcc,#19140dcc);backdrop-filter:blur(14px);box-shadow:0 30px 80px #0009,inset 0 1px #fff2;transform:perspective(900px) rotateY(5deg) rotateX(2deg);animation:slCopyFloat 7s ease-in-out infinite}
+.auth-visual-copy:before{content:"SKILLLINK  •  LEARN / PRACTICE / GROW";display:inline-flex;margin-bottom:18px;padding:9px 13px;border:1px solid #e7bd6155;border-radius:30px;color:#f5d991;font-size:9px;letter-spacing:2px;background:#d7a94e12}
+.auth-visual-copy h1{font-size:clamp(38px,4.4vw,64px);text-shadow:0 10px 35px #000}
+.auth-visual-copy h1 em{background:linear-gradient(110deg,#fff0bf,#d9a742,#fff0bf);background-size:200% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:slGoldSweep 6s linear infinite}
+.auth-form-wrap{position:relative;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,#8b672322,transparent 58%)}
+.auth-form-wrap:before{content:"";position:absolute;width:380px;height:380px;border:1px solid #d9ad5440;border-radius:50%;box-shadow:0 0 0 24px #d9ad5408,0 0 0 58px #d9ad5405,0 0 80px #d9ad5418;animation:slSlowOrbit 34s linear infinite;pointer-events:none}
+.auth-card{position:relative;z-index:1;padding:clamp(25px,3.2vw,42px);border:1px solid #d6ad5c66;border-radius:25px;background:linear-gradient(145deg,#ffffff12,#15130fef 48%,#090a0d);box-shadow:0 35px 90px #000b,inset 0 1px #fff3;backdrop-filter:blur(22px);transform:perspective(1100px) rotateY(-3deg) rotateX(1.5deg);animation:slCardEntrance .9s cubic-bezier(.2,.8,.2,1) both,slCardFloat 8s ease-in-out 1s infinite;transition:transform .45s,box-shadow .45s}
+.auth-card:hover{transform:perspective(1100px) rotateY(0) rotateX(0) translateY(-5px);box-shadow:0 42px 100px #000c,0 0 36px #d6ad5c20,inset 0 1px #fff4}
+.auth-card h2{background:linear-gradient(100deg,#fff,#f3d58f 55%,#fff);background-clip:text;-webkit-background-clip:text;color:transparent}
+.auth-card input{transition:border-color .25s,box-shadow .25s,transform .25s}
+.auth-card input:focus{outline:none;border-color:#e8c36e;box-shadow:0 0 0 3px #e8c36e20,0 8px 25px #0005;transform:translateY(-1px)}
+.auth-tabs{border:1px solid #d9b66b33;background:#090b10}
+.auth-tabs button{transition:background .3s,color .3s,transform .3s}
+.auth-tabs button.active{box-shadow:0 5px 20px #d8a74455;transform:translateY(-1px)}
+.auth-card .btn.gold{box-shadow:0 8px 25px #d7a94e35,inset 0 1px #fff8}
+.auth-legal{color:#aaa79e}
+.auth-back{transition:transform .25s,color .25s}
+.auth-back:hover{transform:translateX(-4px);color:#ffe6a5}
+.hero,.hero-art,.orbit-scene,.holo-core,.holo-cube{transform-style:preserve-3d}
+.hero-art{perspective:1200px}
+.holo-core{box-shadow:0 0 45px #e4b95a55,0 0 110px #d79b2940,inset 0 0 30px #fff4}
+.orbit-ring{filter:drop-shadow(0 0 8px #d8a94e66)}
+.orbit-node,.float-card,.photo-card{will-change:transform;backface-visibility:hidden}
+.package,.course-card,.project-card,.dash-cards>div,.dash-panel,.impact-panel,.policy-group-card,.legal-detail-card{transform-style:preserve-3d;backface-visibility:hidden}
+.package,.course-card,.project-card,.dash-cards>div,.dash-panel{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .35s}
+.dash-cards>div{position:relative;overflow:hidden;background:linear-gradient(145deg,#252016,#121318 65%,#090a0d);box-shadow:0 16px 35px #0006,inset 0 1px #fff2}
+.dash-cards>div:after{content:"";position:absolute;inset:-50% auto -50% -45%;width:35%;background:linear-gradient(90deg,transparent,#fff3,transparent);transform:rotate(25deg);transition:left .75s}
+.dash-cards>div:hover{transform:translateY(-8px) rotateX(5deg) rotateY(-4deg) translateZ(18px);box-shadow:0 28px 55px #0009,0 0 24px #d6a64020;border-color:#d6a640}
+.dash-cards>div:hover:after{left:130%}
+.dash-panel{box-shadow:0 15px 35px #0004,inset 0 1px #fff1}
+.dash-panel:hover{border-color:#8b6a35;box-shadow:0 22px 48px #0007}
+.section,.split-section,.cta,.legal-hub,.dash-shell{transform-style:preserve-3d}
+.section-head,.project-info,.package-body,.course-card-copy{transform-style:preserve-3d}
+.project-card:hover,.package:hover,.course-card:hover{filter:saturate(1.08)}
+.btn,.side-link,.policy-link{transition:transform .25s,filter .25s,background .25s,border-color .25s}
+.side-link:hover{transform:translateX(4px)}
+@keyframes slAuthField{to{transform:rotate(343deg) translateZ(-100px)}}
+@keyframes slParticleDrift{to{background-position:190px -170px,-230px 210px,270px -240px}}
+@keyframes slRingSpin{to{transform:translate(-50%,-50%) rotateX(68deg) rotateY(-18deg) rotateZ(360deg)}}
+@keyframes slRingSpinReverse{to{transform:translate(-50%,-50%) rotateY(68deg) rotateX(17deg) rotateZ(-360deg)}}
+@keyframes slSlowOrbit{to{rotate:360deg}}
+@keyframes slCopyFloat{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@keyframes slGoldSweep{to{background-position:200% center}}
+@keyframes slCardEntrance{from{opacity:0;transform:perspective(1100px) translateY(28px) rotateY(-9deg) rotateX(5deg)}to{opacity:1;transform:perspective(1100px) rotateY(-3deg) rotateX(1.5deg)}}
+@keyframes slCardFloat{0%,100%{translate:0 0}50%{translate:0 -7px}}
+@media(max-width:760px){.auth-page{min-height:calc(100vh - 68px)}.auth-visual{min-height:310px}.auth-visual:before{width:290px;top:42%}.auth-visual:after{width:230px;top:42%}.auth-visual-copy{padding:20px;transform:none;animation:slCardEntrance .8s ease both}.auth-visual-copy h1{font-size:34px}.auth-form-wrap{padding:30px 18px 55px}.auth-form-wrap:before{width:270px;height:270px}.auth-card{transform:none;animation:slCardEntrance .8s ease both}.auth-card:hover{transform:translateY(-3px)}.dash-cards>div:hover,.dash-panel:hover,.package:hover,.course-card:hover,.project-card:hover{transform:translateY(-4px)}}
+@media(prefers-reduced-motion:reduce){.auth-page:before,.auth-page:after,.auth-visual:before,.auth-visual:after,.auth-visual-copy,.auth-visual-copy h1 em,.auth-form-wrap:before,.auth-card,.auth-cards>div:after,.dash-cards>div:after{animation:none!important}.auth-card,.auth-card:hover,.auth-visual-copy,.dash-cards>div:hover,.dash-panel:hover,.package:hover,.course-card:hover,.project-card:hover{transform:none!important;transition:none!important}}
